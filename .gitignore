@@ -1,0 +1,32 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Swift Package Manager
+.build/
+.swiftpm/
+Packages/
+DerivedData/
+
+# 构建产物
+build/
+*.app
+*.dSYM
+*.o
+
+# Xcode（本项目用 SPM，仅作兼容）
+xcuserdata/
+*.xcuserstate
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+
+# 调试与临时文件
+*.log
+*.tmp
+*.swp
+
+# 编辑器
+.idea/
+.vscode/
