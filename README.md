@@ -9,9 +9,9 @@
 ![AppKit](https://img.shields.io/badge/AppKit-native-blue)
 ![no dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
 
-![示例照片](docs/screenshots/sample-photo.jpg)
+![应用窗口](docs/screenshots/app-window.jpg)
 
-*示例照片：5184×3888 JPEG（4:3），松下 P1067120，用 PhotoViewer 打开浏览。*
+*打开一张 4790×3186 的 JPEG：33% 适应窗口，右侧信息面板显示文件信息与 EXIF（Panasonic DC-G9 / 14-45mm / f6.3 / 1/250s / ISO 200）。*
 
 ## 特性
 
