@@ -438,6 +438,9 @@ final class PhotoImageView: NSView {
         let center = CGPoint(x: bounds.midX + panOffset.x, y: bounds.midY + panOffset.y)
 
         ctx.saveGState()
+        // 裁剪到画布边界：放大/平移后图像会大于视图，
+        // 不裁剪就会画到顶部工具栏与右侧信息面板上。
+        ctx.clip(to: bounds)
         ctx.translateBy(x: center.x, y: center.y)
         if rotationQuarters != 0 {
             ctx.rotate(by: CGFloat(rotationQuarters % 4) * .pi / 2)

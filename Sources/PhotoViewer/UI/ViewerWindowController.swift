@@ -110,6 +110,8 @@ final class ViewerWindowController: NSWindowController {
             view.translatesAutoresizingMaskIntoConstraints = false
             container.addSubview(view)
         }
+        // 工具栏置于最上层，任何绘制内容都不应盖住它
+        container.addSubview(toolbar, positioned: .above, relativeTo: nil)
         infoPanel.isHidden = true
 
         infoWidthConstraint = infoPanel.widthAnchor.constraint(equalToConstant: 0)

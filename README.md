@@ -2,14 +2,16 @@
 
 一个用 Swift + AppKit 手写的 macOS 本地看图应用：只读、离线、启动快。在 Finder 里双击一张图，就能用方向键在同一文件夹内前后翻页，看基础文件信息与 EXIF，也能直接放幻灯片。
 
+为什么要做这个？因为MacOS的预览连前后翻页都不提供，但我不想把我的十万张照片都放进相册。
+
 ![macOS 14+](https://img.shields.io/badge/macOS-14%2B-black?logo=apple)
 ![Swift 6](https://img.shields.io/badge/Swift-6-orange?logo=swift)
 ![AppKit](https://img.shields.io/badge/AppKit-native-blue)
 ![no dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
 
-![大图适应窗口](docs/screenshots/fit-large.png)
+![示例照片](docs/screenshots/sample-photo.jpg)
 
-*4032×4032 JPEG 打开后自动适应窗口（35%），右侧信息面板显示文件与拍摄参数。*
+*示例照片：5184×3888 JPEG（4:3），松下 P1067120，用 PhotoViewer 打开浏览。*
 
 ## 特性
 
@@ -69,7 +71,12 @@ open -a "$PWD/build/PhotoViewer.app" /path/to/folder      # 从文件夹首张�
 
 构建脚本做三件事：`swift build` 编译、组装 `.app`（`Contents/MacOS` + `Resources`）、ad-hoc 签名后注册到 LaunchServices，所以 Finder 右键里能立即看到。没有开发者账号也能跑。
 
-设为默认看图应用需要在「系统设置 → 桌面与程序坞」里手动选择，系统不允许应用自行抢占默认程序。
+双击图片用哪个程序打开由 LaunchServices 按文件类型（UTI）决定，系统不允许应用自行抢占，需要手动设置一次：
+
+- **图形方式**：Finder 里选一张图片 → `⌘I` 显示简介 →「打开方式」选 PhotoViewer →「更改全部」。每种格式（jpg / png / heic …）各做一次，只改当前格式
+- **命令行**：`swift scripts/set-default-app.swift`，一次覆盖 JPEG / PNG / HEIC / HEIF / TIFF / GIF / BMP / WebP，底层同样写 LaunchServices 关联
+
+如果「打开方式」里看不到 PhotoViewer，先执行一次 `./scripts/build-app.sh release`（脚本会把它注册到 LaunchServices），再重开简介窗口。
 
 ## 快捷键
 
